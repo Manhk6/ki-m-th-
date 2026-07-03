@@ -21,6 +21,9 @@
             </li>
             <?php endforeach; ?>
             <li>
+                <a href="?mod=news&act=main" title="Tin tức">Tin tức</a>
+            </li>
+            <li>
                 <a href="?mod=page&act=detail&id=2" title="Liên hệ">Liên hệ</a>
             </li>
         </ul>
