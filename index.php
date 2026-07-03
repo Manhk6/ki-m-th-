@@ -12,6 +12,7 @@ require 'library/data.php';
 require 'library/get_data_page.php';
 require 'library/get_data_product.php';
 require 'library/cart.php';
+require 'library/get_data_news.php';
 
 $mod = isset($_GET['mod']) ? $_GET['mod'] : 'home';
 $act = isset($_GET['act']) ? $_GET['act'] : 'main';

@@ -14,6 +14,10 @@ $products = get_all_products();
                style="background:#5bc0de; color:#fff; padding:8px 16px; border-radius:4px;">
                 🗂️ Quản lý danh mục
             </a>
+            <a href="?mod=admin&act=news"
+               style="background:#9b59b6; color:#fff; padding:8px 16px; border-radius:4px;">
+                📰 Quản lý tin tức
+            </a>
             <a href="?mod=admin&act=add_product"
                style="background:#e22929; color:#fff; padding:8px 16px; border-radius:4px;">
                 + Thêm sản phẩm
