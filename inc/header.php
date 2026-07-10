@@ -21,10 +21,23 @@
             #top-link-nav a { color: #555; margin-left: 18px; text-decoration: none; font-weight: 600; }
             #top-link-nav a:hover { color: #e22929; }
             #top-link-nav a.active { color: #e22929; }
+            #compare-wp-icon { float: right; padding: 18px 10px; font-size: 14px; }
+            #compare-wp-icon a { color: #555; text-decoration: none; }
+            #compare-wp-icon a:hover { color: #e22929; }
+            #compare-wp-icon i { font-size: 18px; margin-right: 4px; }
+            #compare-wp-icon .compare-count {
+                display: inline-block; min-width: 16px; padding: 0 4px; background: #e22929; color: #fff;
+                border-radius: 8px; font-size: 11px; text-align: center; vertical-align: top;
+            }
         </style>
     </head>
     <body>
         <div id="site">
+            <?php if (!empty($_SESSION['compare_msg'])): ?>
+                <div id="global-flash-msg" style="background:#fff3cd;border-bottom:1px solid #ffe08a;color:#7a5b00;padding:10px 20px;text-align:center;font-size:14px;">
+                    <?php echo htmlspecialchars($_SESSION['compare_msg']); unset($_SESSION['compare_msg']); ?>
+                </div>
+            <?php endif; ?>
             <div id="container">
                 <div id="header-wp" class="clearfix">
                     <div class="wp-inner">
@@ -41,8 +54,19 @@
                             </a>
                         </div>
 
+                        <!-- So sánh sản phẩm -->
+                        <div id="compare-wp-icon">
+                            <a href="?mod=compare&act=show" title="So sánh sản phẩm">
+                                <i class="fa fa-exchange" aria-hidden="true"></i>So sánh
+                                <?php if (function_exists('count_compare') && count_compare() > 0): ?>
+                                    <span class="compare-count"><?php echo count_compare(); ?></span>
+                                <?php endif; ?>
+                            </a>
+                        </div>
+
                         <!-- Link Tin tức -->
                         <div id="top-link-nav" class="fl-right">
+                            <a href="?mod=tradein&act=main" title="Thu mua máy cũ">THU MUA MÁY CŨ</a>
                             <a href="?mod=news&act=main" title="Tin tức">TIN TỨC</a>
                         </div>
 
