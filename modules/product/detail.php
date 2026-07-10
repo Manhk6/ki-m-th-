@@ -17,7 +17,7 @@ $product_detail=get_detail_product_byID($id_detail);
                     </div>
                     <div class="detail fl-right">
                         <h3 class="title"><?php echo $product_detail['name_product']; ?></h3>
-                        <p class="price"><?php echo $product_detail['price']; ?>đ</p>
+                        <p class="price"><?php echo number_format($product_detail['price'], 0, ',', '.'); ?>đ</p>
                         <p class="product-code">Mã sản phẩm: <span><?php echo $product_detail['code']; ?></span></p>
                         <div class="desc-short">
                             <h5>Mô tả sản phẩm:</h5>
@@ -27,6 +27,7 @@ $product_detail=get_detail_product_byID($id_detail);
                             <span>Số lượng:</span>
                             <input type="text" id="num-order" name="num-order" value="1">
                             <a href="<?php echo $product_detail['url_addCart']?>" title="" class="add-to-cart">Thêm giỏ hàng</a>
+                            <a href="?mod=compare&act=add&id=<?php echo $product_detail['id']; ?>" title="So sánh" class="add-to-cart" style="background:#555;margin-left:8px;"><i class="fa fa-exchange"></i> So sánh</a>
                         </div>
 
                     </div>

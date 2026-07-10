@@ -18,6 +18,10 @@ $products = get_all_products();
                style="background:#9b59b6; color:#fff; padding:8px 16px; border-radius:4px;">
                 📰 Quản lý tin tức
             </a>
+            <a href="?mod=admin&act=tradein"
+               style="background:#27ae60; color:#fff; padding:8px 16px; border-radius:4px;">
+                📱 Quản lý thu mua máy cũ
+            </a>
             <a href="?mod=admin&act=add_product"
                style="background:#e22929; color:#fff; padding:8px 16px; border-radius:4px;">
                 + Thêm sản phẩm

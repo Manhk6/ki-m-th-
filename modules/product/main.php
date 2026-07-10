@@ -2,6 +2,14 @@
 get_header();
 
 ?>
+<style>
+    .list-item li { position: relative; padding-bottom: 40px; }
+    .btn-compare {
+        position: absolute; left: 0; right: 0; bottom: 6px; text-align: center;
+        font-size: 12px; color: #555; text-decoration: none;
+    }
+    .btn-compare:hover { color: #e22929; }
+</style>
 
 <?php
 $id_cat = (int) $_GET['id_cat'];
@@ -32,7 +40,8 @@ $list_product_byId=get_list_product_by_catId($id_cat);
                                         <img src=" <?php echo $value['avt']; ?>" alt="">
                                     </a>
                                     <a href="?page=detail_product" title="" class="title"><?php echo $value['name_product'] ?></a>
-                                    <p class="price"><?php echo $value['price']; ?>đ</p>
+                                    <p class="price"><?php echo number_format($value['price'], 0, ',', '.'); ?>đ</p>
+                                    <a href="?mod=compare&act=add&id=<?php echo $value['id']; ?>" title="So sánh" class="btn-compare"><i class="fa fa-exchange"></i> So sánh</a>
                                 </li>
                                 <?php
                             }
