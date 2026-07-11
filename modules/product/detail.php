@@ -17,7 +17,7 @@ $product_detail=get_detail_product_byID($id_detail);
                     </div>
                     <div class="detail fl-right">
                         <h3 class="title"><?php echo $product_detail['name_product']; ?></h3>
-                        <p class="price"><?php echo $product_detail['price']; ?>đ</p>
+                        <p class="price"><?php echo number_format($product_detail['price'], 0, ',', '.'); ?>đ</p>
                         <p class="product-code">Mã sản phẩm: <span><?php echo $product_detail['code']; ?></span></p>
                         <div class="desc-short">
                             <h5>Mô tả sản phẩm:</h5>

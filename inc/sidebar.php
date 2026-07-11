@@ -21,6 +21,12 @@
             </li>
             <?php endforeach; ?>
             <li>
+                <a href="?mod=tradein&act=main" title="Thu mua máy cũ">Thu mua máy cũ</a>
+            </li>
+            <li>
+                <a href="?mod=news&act=main" title="Tin tức">Tin tức</a>
+            </li>
+            <li>
                 <a href="?mod=page&act=detail&id=2" title="Liên hệ">Liên hệ</a>
             </li>
         </ul>

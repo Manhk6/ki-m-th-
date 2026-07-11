@@ -48,14 +48,14 @@ if (isset($_SESSION['cart']['buy'])) {
                                         <a href="<?php echo $value['url_detailCart']; ?>" class="name-product"><?php echo $value['name_product'] ?></a>
                                     </td>
                                     <td>
-                                        <?php echo $value['price'] ?>
+                                        <?php echo number_format($value['price'], 0, ',', '.'); ?>đ
                                     </td>
                                     <td>
                                         <input type="number" name="sl[<?php echo $value['id']?>]" min="1" max="10" value="<?php echo $value['sl'] ?>"
                                             class="num-order">
                                     </td>
                                     <td>
-                                        <?php echo $value['sub_total'] ?>
+                                        <?php echo number_format($value['sub_total'], 0, ',', '.'); ?>đ
                                     </td>
                                     <td>
                                         <a href="<?php echo $value['url_delete'] ?>" title="" class="del-product"><i
@@ -75,7 +75,7 @@ if (isset($_SESSION['cart']['buy'])) {
                                     } ?>
                                     <p id="total-price" class="fl-right">Tổng giá: <span>
                                             <?php if (isset($_SESSION['cart']['infor'])) {
-                                                echo $pay['total'];
+                                                echo number_format($pay['total'], 0, ',', '.') . 'đ';
 
                                             } ?>
                                         </span></p>

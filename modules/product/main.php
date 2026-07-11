@@ -32,7 +32,7 @@ $list_product_byId=get_list_product_by_catId($id_cat);
                                         <img src=" <?php echo $value['avt']; ?>" alt="">
                                     </a>
                                     <a href="?page=detail_product" title="" class="title"><?php echo $value['name_product'] ?></a>
-                                    <p class="price"><?php echo $value['price']; ?>đ</p>
+                                    <p class="price"><?php echo number_format($value['price'], 0, ',', '.'); ?>đ</p>
                                 </li>
                                 <?php
                             }

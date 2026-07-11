@@ -17,6 +17,10 @@
             #user-nav { float: right; padding: 18px 10px; font-size: 14px; }
             #user-nav a { color: #e22929; margin-left: 10px; }
             #user-nav span { color: #555; }
+            #top-link-nav { float: right; padding: 18px 16px; font-size: 14px; }
+            #top-link-nav a { color: #555; margin-left: 18px; text-decoration: none; font-weight: 600; }
+            #top-link-nav a:hover { color: #e22929; }
+            #top-link-nav a.active { color: #e22929; }
         </style>
     </head>
     <body>
@@ -35,6 +39,12 @@
                                     echo $_SESSION['cart']['infor']['num_order'];
                                 } ?></span>
                             </a>
+                        </div>
+
+                        <!-- Link Tin tức -->
+                        <div id="top-link-nav" class="fl-right">
+                            <a href="?mod=tradein&act=main" title="Thu mua máy cũ">THU MUA MÁY CŨ</a>
+                            <a href="?mod=news&act=main" title="Tin tức">TIN TỨC</a>
                         </div>
 
                         <!-- Đăng nhập / Đăng xuất -->
