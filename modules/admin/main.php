@@ -14,6 +14,18 @@ $products = get_all_products();
                style="background:#5bc0de; color:#fff; padding:8px 16px; border-radius:4px;">
                 🗂️ Quản lý danh mục
             </a>
+            <a href="?mod=admin&act=news"
+               style="background:#9b59b6; color:#fff; padding:8px 16px; border-radius:4px;">
+                📰 Quản lý tin tức
+            </a>
+            <a href="?mod=admin&act=tradein"
+               style="background:#27ae60; color:#fff; padding:8px 16px; border-radius:4px;">
+                📱 Quản lý thu mua máy cũ
+            </a>
+            <a href="?mod=admin&act=users"
+               style="background:#3498db; color:#fff; padding:8px 16px; border-radius:4px;">
+                👤 Quản lý tài khoản
+            </a>
             <a href="?mod=admin&act=add_product"
                style="background:#e22929; color:#fff; padding:8px 16px; border-radius:4px;">
                 + Thêm sản phẩm
@@ -42,6 +54,7 @@ $products = get_all_products();
                 <th style="padding:10px; border:1px solid #ddd;">Tên sản phẩm</th>
                 <th style="padding:10px; border:1px solid #ddd;">Giá</th>
                 <th style="padding:10px; border:1px solid #ddd;">Danh mục</th>
+                <th style="padding:10px; border:1px solid #ddd;">Hãng</th>
                 <th style="padding:10px; border:1px solid #ddd;">Thao tác</th>
             </tr>
         </thead>
@@ -57,6 +70,7 @@ $products = get_all_products();
                     <?php echo number_format($p['price'], 0, ',', '.'); ?> đ
                 </td>
                 <td style="padding:8px; border:1px solid #ddd;"><?php echo ucfirst($p['name_cat']); ?></td>
+                <td style="padding:8px; border:1px solid #ddd;"><?php echo htmlspecialchars($p['brand'] ?? ''); ?></td>
                 <td style="padding:8px; border:1px solid #ddd; text-align:center;">
                     <a href="?mod=admin&act=edit_product&id=<?php echo $p['id']; ?>"
                        style="color:#fff; background:#f0ad4e; padding:4px 10px; border-radius:3px; margin-right:5px;">Sửa</a>

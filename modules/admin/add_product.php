@@ -16,6 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $content = trim($_POST['product_content']);
     $decs    = trim($_POST['product_decs']);
     $id_type = (int)$_POST['id_type'];
+    $brand   = trim($_POST['brand'] ?? '');
     $avt     = trim($_POST['avt']); // link URL nếu có
 
     if (empty($name) || empty($price) || empty($id_type)) {
@@ -48,8 +49,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (empty($error)) {
-            $stmt = $pdo->prepare("INSERT INTO products (name_product, price, code, avt, product_content, product_decs, id_type) VALUES (?,?,?,?,?,?,?)");
-            $stmt->execute([$name, $price, $code, $avt, $content, $decs, $id_type]);
+            if (products_has_brand_column()) {
+                $stmt = $pdo->prepare("INSERT INTO products (name_product, price, code, avt, product_content, product_decs, id_type, brand) VALUES (?,?,?,?,?,?,?,?)");
+                $stmt->execute([$name, $price, $code, $avt, $content, $decs, $id_type, $brand]);
+            } else {
+                $stmt = $pdo->prepare("INSERT INTO products (name_product, price, code, avt, product_content, product_decs, id_type) VALUES (?,?,?,?,?,?,?)");
+                $stmt->execute([$name, $price, $code, $avt, $content, $decs, $id_type]);
+            }
             redirect('?mod=admin&act=main&msg=added');
         }
     }
@@ -111,6 +117,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </option>
             <?php endforeach; ?>
         </select>
+
+        <label>Hãng <small style="font-weight:normal; color:#999;">(dùng để tạo tab lọc theo hãng, ví dụ: iPhone, Samsung, Xiaomi...)</small></label>
+        <input type="text" name="brand" list="brand-list" placeholder="Ví dụ: iPhone, Samsung, Xiaomi..."
+               value="<?php echo htmlspecialchars($_POST['brand'] ?? ''); ?>"
+               style="padding:10px; border:1px solid #ccc; border-radius:4px;">
+        <datalist id="brand-list">
+            <option value="iPhone">
+            <option value="Samsung">
+            <option value="Xiaomi">
+            <option value="Oppo">
+            <option value="Vivo">
+            <option value="Realme">
+            <option value="Nokia">
+            <option value="Asus">
+            <option value="Dell">
+            <option value="HP">
+            <option value="Lenovo">
+            <option value="Acer">
+            <option value="MSI">
+            <option value="Macbook">
+        </datalist>
 
         <label>Mô tả ngắn</label>
         <textarea name="product_decs" rows="3" placeholder="Mô tả ngắn về sản phẩm..."
